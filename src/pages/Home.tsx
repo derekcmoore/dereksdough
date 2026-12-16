@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import styles from "./Home.module.scss";
 import RecipeGrid from "../components/RecipeGrid";
 import usePageTitle from "../hooks/usePageTitle";

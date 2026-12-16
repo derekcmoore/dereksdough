@@ -1,7 +1,9 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import styles from "./Footer.module.scss";
 import mascot from "../assets/logos/mascot.svg";
 import { socials } from "../data/site";
+
+const year = new Date().getFullYear();
 
 function Footer() {
   return (
@@ -23,7 +25,7 @@ function Footer() {
           ))}
         </nav>
 
-        <p className={styles.note}>Baked in a home oven. © {new Date().getFullYear()}</p>
+        <p className={styles.note}>Baked in a home oven. © {year}</p>
       </div>
     </footer>
   );

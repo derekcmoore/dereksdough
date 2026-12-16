@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import styles from "./NotFound.module.scss";
 import usePageTitle from "../hooks/usePageTitle";
 import oven from "../assets/icons/oven.svg";

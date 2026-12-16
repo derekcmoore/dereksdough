@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import styles from "./About.module.scss";
 import usePageTitle from "../hooks/usePageTitle";
 import { journey } from "../data/journey";

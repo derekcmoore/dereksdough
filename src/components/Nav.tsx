@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router";
 import styles from "./Nav.module.scss";
 
 import logo from "../assets/logos/full.webp";

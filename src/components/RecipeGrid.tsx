@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import styles from "./RecipeGrid.module.scss";
 import { recipes, type Recipe } from "../data/recipes";
 
