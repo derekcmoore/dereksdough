@@ -1,22 +1,19 @@
-import mascot from "../assets/logos/mascot.svg";
-import oven from "../assets/icons/oven.svg";
+import styles from "./Recipes.module.scss";
+import RecipeGrid from "../components/RecipeGrid";
+import usePageTitle from "../hooks/usePageTitle";
 
 function Recipes() {
+  usePageTitle("Recipes");
+
   return (
-    <>
-      <div className="content">
-        <img src={oven} className="oven" alt="oven" />
-        <h1>Recipes is currently in the oven</h1>
-        <div className="card">
-          <p>Stay tuned for tasty updates!</p>
-        </div>
-        <div className="scroll-right">
-          <div className="inner">
-            <img src={mascot} className="mascot" alt="Derek's Dough Mascot" />
-          </div>
-        </div>
-      </div>
-    </>
+    <div className="page">
+      <h1>Recipes</h1>
+      <p className={`lede ${styles.lede}`}>
+        Every loaf from the videos, written down. It's all weighed in grams, so
+        a kitchen scale helps a lot.
+      </p>
+      <RecipeGrid wide />
+    </div>
   );
 }
 

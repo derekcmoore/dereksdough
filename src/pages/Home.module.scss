@@ -1,0 +1,125 @@
+@use "../assets/variables" as *;
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 56px;
+  padding-top: 104px;
+  padding-bottom: 104px;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 40px;
+    padding-bottom: 72px;
+  }
+
+  h1 {
+    margin-bottom: 24px;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+// The one moment of motion on the page: the loaf springs up like it does in the oven.
+.heroLoaf {
+  justify-self: end;
+  max-width: 500px;
+  box-shadow: 0 30px 60px rgba($text-color, 0.28);
+  animation: oven-spring 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    justify-self: center;
+    width: 88%;
+  }
+}
+
+.section {
+  padding-bottom: 112px;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    padding-bottom: 80px;
+  }
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 48px;
+
+  h2 {
+    margin-bottom: 8px;
+  }
+}
+
+// Loaves get bigger left to right, the way they got better over five weeks.
+.strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  margin: 0;
+  padding: 8px max(24px, calc((100vw - #{$content-width}) / 2 + 24px)) 24px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: $tertiary-color transparent;
+
+  li {
+    flex-shrink: 0;
+    width: calc(130px + var(--rise) * 90px);
+    scroll-snap-align: center;
+    text-align: center;
+  }
+
+  img {
+    box-shadow: 0 10px 20px rgba($text-color, 0.18);
+  }
+}
+
+.stripDay {
+  display: block;
+  margin-top: 12px;
+  font-family: $display-font;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: $primary-color;
+}
+
+.followBand {
+  background: $accent-color;
+
+  h2 {
+    max-width: 16em;
+  }
+}
+
+.followInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+@keyframes oven-spring {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

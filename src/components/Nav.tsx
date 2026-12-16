@@ -1,64 +1,88 @@
-import { useState, useEffect } from "react";
-import "./Nav.scss";
-import { useNavigate } from "react-router-dom";
-import useWindowDimensions from "../hooks/useWindowDimensions";
+import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import styles from "./Nav.module.scss";
 
-import logo from "../assets/logos/full.png";
-import profile from "../assets/icons/profile.svg";
+import logo from "../assets/logos/full.webp";
+
+const links = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/recipes", label: "Recipes" },
+  { to: "/contact", label: "Contact" },
+];
+
+// Matches $tablet-breakpoint in variables.scss.
+const desktopQuery = "(min-width: 769px)";
 
 function Nav() {
-  const { width } = useWindowDimensions();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [currentPage, setCurrentPage] = useState(location.pathname);
+  const closeMenu = () => setIsMenuOpen(false);
 
-  const navigate = useNavigate();
   useEffect(() => {
-    setCurrentPage(location.pathname);
-  }, [navigate]);
+    if (!isMenuOpen) return;
 
-  if (width > 768) isMenuOpen && setIsMenuOpen(false);
+    const close = () => setIsMenuOpen(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
+    const desktop = window.matchMedia(desktopQuery);
+
+    window.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", close);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", close);
+    };
+  }, [isMenuOpen]);
 
   return (
     <>
-      <div className="nav">
-        <div
-          id="nav-icon"
-          className={isMenuOpen ? "open" : ""}
+      <header className={styles.nav}>
+        <button
+          type="button"
+          className={`${styles.menuButton} ${isMenuOpen ? styles.open : ""}`}
+          aria-label="Menu"
+          aria-expanded={isMenuOpen}
+          aria-controls="nav-items"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
         >
           <span></span>
           <span></span>
           <span></span>
           <span></span>
+        </button>
+
+        <div className={styles.logoWrapper}>
+          <Link to="/" onClick={closeMenu}>
+            <img src={logo} className={styles.logo} alt="Derek's Dough, home" />
+          </Link>
         </div>
-        <div className="logo-wrapper">
-          <a href="/">
-            <img src={logo} className="logo" alt="Derek's Dough Logo" />
-          </a>
-        </div>
 
-        <div className={`items ${isMenuOpen ? "show" : "hide"}`}>
-          <div className={`item ${currentPage == "/" ? "active" : ""}`}>
-            <a href="/">Home</a>
+        <nav
+          id="nav-items"
+          className={`${styles.items} ${isMenuOpen ? styles.show : ""}`}
+          aria-label="Main"
+        >
+          <div className={styles.itemsInner}>
+            {links.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.to === "/"}
+                className={({ isActive }) =>
+                  isActive ? `${styles.item} ${styles.active}` : styles.item
+                }
+                onClick={closeMenu}
+              >
+                {link.label}
+              </NavLink>
+            ))}
           </div>
+        </nav>
 
-          <div className={`item ${currentPage == "/about" ? "active" : ""}`}>
-            <a href="about">About</a>
-          </div>
-
-          <div className={`item ${currentPage == "/recipes" ? "active" : ""}`}>
-            <a href="recipes">Recipes</a>
-          </div>
-
-          <div className={`item ${currentPage == "/contact" ? "active" : ""}`}>
-            <a href="contact">Contact</a>
-          </div>
-        </div>
-        <a href="profile" className="item">
-          <img src={profile} className="profile" />
-        </a>
-      </div>
-      {isMenuOpen && <div className="overlay"></div>}
+        <div className={styles.balance} aria-hidden="true"></div>
+      </header>
+      {isMenuOpen && <div className={styles.overlay} onClick={closeMenu}></div>}
     </>
   );
 }

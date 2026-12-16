@@ -1,0 +1,276 @@
+@use "../assets/variables" as *;
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 40px;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(220px, 360px) 1fr;
+  align-items: center;
+  gap: 56px;
+  margin-bottom: 88px;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 64px;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+  }
+}
+
+.headerPhoto {
+  box-shadow: 0 24px 48px rgba($text-color, 0.25);
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    width: min(80%, 320px);
+    justify-self: center;
+  }
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin: 32px 0 0;
+
+  dt {
+    font-size: 0.875rem;
+    color: $primary-color;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  align-items: start;
+  gap: 72px;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+
+  h2 {
+    margin-bottom: 24px;
+  }
+}
+
+.batch {
+  display: inline-flex;
+  margin-bottom: 20px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba($tertiary-color, 0.45);
+
+  button {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: $primary-color;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      background: $white;
+      box-shadow: 0 2px 6px rgba($text-color, 0.15);
+    }
+  }
+}
+
+.ingredients {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  thead th {
+    padding: 0 0 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $primary-color;
+    text-align: right;
+
+    &:first-child {
+      text-align: left;
+    }
+  }
+
+  tbody th,
+  td {
+    padding: 12px 0;
+    border-top: 1px solid rgba($primary-color, 0.18);
+    vertical-align: top;
+  }
+
+  tbody th {
+    font-weight: 600;
+    text-align: left;
+  }
+
+  td {
+    padding-left: 16px;
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+.ingredientNote {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: $primary-color;
+}
+
+.smallPrint {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: $primary-color;
+}
+
+.crumbPhoto {
+  margin-top: 40px;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 24px;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    display: none;
+  }
+}
+
+.steps {
+  counter-reset: step;
+  margin: 0 0 64px;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  counter-increment: step;
+  padding: 0 0 36px 64px;
+
+  // Connects each step to the next.
+  &::after {
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: 52px;
+    bottom: 8px;
+    width: 2px;
+    background: rgba($primary-color, 0.15);
+  }
+
+  &:last-child::after {
+    display: none;
+  }
+
+  &::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: $accent-color;
+    color: $primary-color;
+    font-family: $display-font;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: 1.375rem;
+  }
+
+  p {
+    max-width: 36em;
+  }
+}
+
+.stepHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  min-height: 44px;
+  padding-top: 8px;
+  margin-bottom: 6px;
+}
+
+.stepTime {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $primary-color;
+}
+
+.stepPhoto {
+  width: min(100%, 300px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-top: 16px;
+  border-radius: 20px;
+}
+
+.notes {
+  margin: 0;
+  padding-left: 1.2em;
+
+  li {
+    max-width: 36em;
+    margin-bottom: 10px;
+
+    &::marker {
+      color: $secondary-color;
+    }
+  }
+}
+
+.next {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 96px;
+  padding-top: 40px;
+  border-top: 1px solid rgba($primary-color, 0.18);
+  color: inherit;
+  text-decoration: none;
+}
+
+.nextPhoto {
+  width: 96px;
+  transition: transform 0.6s ease;
+
+  .next:hover & {
+    transform: rotate(14deg);
+  }
+}
+
+.nextLabel {
+  display: block;
+  font-size: 0.9375rem;
+  color: $primary-color;
+}
+
+.nextName {
+  font-family: $display-font;
+  font-size: 2rem;
+  font-weight: 700;
+  color: $primary-color;
+}

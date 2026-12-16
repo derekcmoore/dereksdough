@@ -1,0 +1,203 @@
+@use "../assets/variables" as *;
+
+.nav {
+  position: sticky;
+  z-index: 1000;
+  top: 0;
+  height: $nav-height;
+  display: flex;
+  justify-content: space-between;
+  background-color: $accent-color;
+}
+
+.logoWrapper {
+  z-index: 1000;
+  flex-shrink: 0;
+  background-color: $white;
+  border-radius: 100%;
+  margin: 10px 0 0 10px;
+  width: 140px;
+  height: 140px;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    width: 70px;
+    height: 70px;
+    margin: 5px;
+  }
+
+  a {
+    display: block;
+    border-radius: 100%;
+  }
+}
+
+.logo {
+  padding: 10px;
+  width: 140px;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    padding: 2px;
+    width: 70px;
+  }
+}
+
+// Mirrors the logo's width so the links stay centered in the bar.
+.balance {
+  flex-shrink: 0;
+  width: 150px;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    width: 80px;
+  }
+}
+
+.items {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    position: absolute;
+    top: $nav-height;
+    left: 0;
+    width: 100%;
+    display: grid;
+    grid-template-rows: 0fr;
+    align-items: stretch;
+    justify-content: stretch;
+    overflow: hidden;
+    background-color: $background-color;
+    transition: grid-template-rows 0.3s ease;
+
+    &.show {
+      grid-template-rows: 1fr;
+    }
+  }
+}
+
+.itemsInner {
+  display: flex;
+  align-items: center;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    display: block;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+.item {
+  color: $primary-color;
+  text-decoration: none;
+  margin: 0 30px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: normal;
+  transition: border 0.3s ease;
+  border-bottom: 3px solid transparent;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    margin: 0;
+    padding: 7px 30px;
+    display: block;
+    width: 100%;
+    border-bottom: 1px solid rgba($primary-color, 0.15);
+  }
+
+  &:hover {
+    color: $secondary-color;
+    border-bottom-color: $secondary-color;
+
+    @media screen and (max-width: $tablet-breakpoint) {
+      border-bottom-color: rgba($primary-color, 0.15);
+    }
+  }
+
+  &.active {
+    color: $secondary-color;
+    border-bottom-color: $secondary-color;
+
+    @media screen and (max-width: $tablet-breakpoint) {
+      border-bottom-color: rgba($primary-color, 0.15);
+      background-color: rgba($tertiary-color, 0.15);
+    }
+  }
+}
+
+.menuButton {
+  width: 30px;
+  height: 30px;
+  position: relative;
+  display: none;
+  flex-shrink: 0;
+  margin: 25px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: 0.5s ease-in-out;
+  cursor: pointer;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    display: block;
+  }
+
+  span {
+    display: block;
+    position: absolute;
+    height: 5px;
+    width: 100%;
+    background: $primary-color;
+    border-radius: 9px;
+    opacity: 1;
+    left: 0;
+    transform: rotate(0deg);
+    transition: 0.25s ease-in-out;
+
+    &:nth-child(1) {
+      top: 0px;
+    }
+
+    &:nth-child(2) {
+      top: 10px;
+    }
+
+    &:nth-child(3) {
+      top: 10px;
+    }
+
+    &:nth-child(4) {
+      top: 20px;
+    }
+  }
+
+  &.open span {
+    &:nth-child(1) {
+      top: 18px;
+      width: 0%;
+      left: 50%;
+    }
+
+    &:nth-child(2) {
+      transform: rotate(45deg);
+    }
+
+    &:nth-child(3) {
+      transform: rotate(-45deg);
+    }
+
+    &:nth-child(4) {
+      top: 18px;
+      width: 0%;
+      left: 50%;
+    }
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: $nav-height 0 0 0;
+  z-index: 10;
+  backdrop-filter: blur(2px) brightness(60%);
+  -webkit-backdrop-filter: blur(2px) brightness(60%);
+}

@@ -1,15 +1,169 @@
-@import "./assets/variables.scss";
+@use "./assets/variables" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 html {
-  font-family: "Roboto", sans-serif;
+  font-family: $body-font;
   color: $text-color;
   background-color: $background-color;
-  overflow: hidden;
-  height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
 
-  body {
-    margin: 0;
-    height: 100%;
-    overflow: auto;
+body {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: $display-font;
+  font-weight: 700;
+  line-height: 1.05;
+  color: $primary-color;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 7vw, 5.25rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid $primary-color;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 2000;
+  padding: 10px 16px;
+  background: $white;
+  color: $primary-color;
+  font-weight: 600;
+
+  &:focus {
+    top: 16px;
+  }
+}
+
+.container {
+  max-width: $content-width;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    padding: 0 20px;
+  }
+}
+
+.page {
+  max-width: $content-width;
+  margin: 0 auto;
+  padding: 96px 24px 96px;
+
+  @media screen and (max-width: $tablet-breakpoint) {
+    padding: 40px 20px 64px;
+  }
+}
+
+.lede {
+  max-width: 34em;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.loaf-photo {
+  aspect-ratio: 1;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 26px;
+  border: 2px solid $primary-color;
+  border-radius: 999px;
+  background: $primary-color;
+  color: $background-color;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: $text-color;
+  }
+
+  &.secondary {
+    background: transparent;
+    color: $primary-color;
+
+    &:hover {
+      background: rgba($primary-color, 0.08);
+    }
+  }
+}
+
+.text-link {
+  color: $primary-color;
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: $tertiary-color;
+
+  &:hover {
+    text-decoration-color: $primary-color;
+  }
+}
+
+// The mascot's roll, shared by Contact and the 404 page.
+.tumble {
+  animation: tumble 1.75s linear infinite;
+}
+
+@keyframes tumble {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
